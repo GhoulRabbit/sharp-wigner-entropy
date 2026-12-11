@@ -1,0 +1,868 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdftitle={The sharp one-mode Wigner entropy bound is computable},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The sharp one-mode Wigner entropy\\ bound is computable\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+12 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+The infimum of the Shannon entropy of nonnegative one-mode Wigner functions is a computable real, without an energy bound. In units with \(\hbar=1\) we place it between \(\log(2\pi)+1/250\) and \(1+\log\pi-0.00388\). The upper example uses a cubic phase and a randomly delayed momentum displacement. To certify lower bounds we normalize a set of large Weyl coefficients, then retain both the translated profiles of a state and the interference at their midpoints in a compact system of tests. A random quadratic phase returns the resulting positive block matrices to the original phase plane with asymptotically negligible normalization cost. This gives a terminating interval algorithm. It also excludes splitting into finitely many separated profiles in any minimizing sequence. General attainment remains open.
+
+\section{The sharp constant}
+
+How small can the differential entropy of a genuine probability density in quantum phase space be? Write \(W_\rho\) for the Wigner function of a density operator on \(L^2(\mathbb R)\), with vacuum density \(W_0(q,p)=\pi^{-1}e^{-q^2-p^2}\). We study
+\[
+ c_*=\inf_{\rho:\ W_\rho\ge0}
+  \left(-\int_{\mathbb R^2} W_\rho\log W_\rho\,\mathrm dq\,\mathrm dp\right).
+\]
+All logarithms are natural. The proposal of Van Herstraeten and Cerf \cite{vc} that the vacuum minimizes this quantity was overturned in September 2026 \cite{he,lq,vcc}. Van Herstraeten, Cerf and Chabaud \cite[Discussion and outlook]{vcc} asked for the best lower bound and whether it is attained. The value question also appears as Problem II in the discussion of Wigner entropy by Wagner et al.\ \cite{wagner}.
+
+\begin{theorem}\label{t:main}
+There is an algorithm which, given any nonnegative integer \(n\), halts with rational numbers \(a_n,b_n\) satisfying
+\[
+ a_n\le c_*\le b_n,\qquad b_n-a_n<2^{-n}.
+\]
+Unconditionally,
+\begin{equation}
+ \log(2\pi)+0.004\ \le\ c_*\
+ <\ 1+\log\pi-0.00388 .
+ \label{e:interval}
+\end{equation}
+\end{theorem}
+
+The interval is obtained directly, without running a general search. On the lower side the purity estimate of Dias and Prata \cite{dp} gives the universal lower bound \(\log(2\pi)\). Strictness on each state leaves open a sequence tending to that value. A translation argument gives the uniform gain in \eqref{e:interval}. On the upper side, the explicit state of Section~\ref{s:airy} moves the momentum on only about \(0.0322\%\) of trials. The sign check is analytic on the entire plane. A finite relative entropy certificate gives the displayed deficit. For comparison, the families discussed in \cite{vcc} gave numerical deficits of order at most \(10^{-3}\), and the finite example in \cite[Supplemental Material, Table S1]{lq} certifies a deficit above \(0.0000659\).
+
+The algorithmic result determines the constant by convergent upper and lower certificates. The lower algorithm has very large growth parameters. It is a termination result, and the numerical precision currently established here is that of \eqref{e:interval}. We know of no simple expression for the limit.
+
+\subsection{Why low-energy truncations alone leave a gap}
+
+A minimizing sequence could have unbounded oscillator energy even after displacements and linear canonical transformations. Two distant packets can produce arbitrarily fast Wigner fringes with appreciable entropy near their midpoint. Weak limits at the packet centers alone would lose those fringes. For example, the cross symbol of two displaced vacua is a modulated Gaussian at the midpoint, with unchanged modulus at arbitrary separation. Nonnegativity constrains this term through the mass at a third location.
+
+
+We obtain the following compactness statement. Convergence against compact operators means convergence of \(\tr(\rho K)\) for every compact \(K\). It permits loss of trace.
+
+\begin{theorem}\label{t:profiles}
+Every minimizing sequence has a subsequence which, after linear symplectic changes and displacements, converges against compact operators to a positive operator of trace strictly greater than \(7/8\). In the profile representation of Sections~\ref{s:tests}--\ref{s:fold} the masses sum to one. If there are only finitely many nonzero profiles, there is just one, the convergence is in trace norm, and the limiting state attains \(c_*\).
+\end{theorem}
+
+Here a profile is a nonzero limit against compact operators in a moving displacement frame, with frames separated by distances tending to infinity. The proof supplies the frames. It also gives a sufficient summability condition in the countable case. If attainment fails, every such decomposition must have infinitely many nonzero profiles. For every injective additive real labeling the inverse-square sum in \eqref{e:intj} must then diverge.
+
+\subsection{Structure of the proof}
+
+Our first task is to find a fixed scale. We show that large values of a coefficient of \(\rho^2\) survive division of its argument by two. The Weyl commutation relation then controls actual symplectic products, including their integer multiples of \(2\pi\). An additive-energy estimate gives two independent directions at a uniform scale. Together these facts yield a lower bound for the low-frequency mass of a normalized state.
+
+For upper certificates we need to approximate the entropy, even in the presence of arbitrarily thin peaks. A local maximum estimate for Wigner functions at reciprocal spatial scales gives convergence after a Gaussian filter, followed by truncation and a small thermal correction.
+
+For lower certificates we record countably many finite observations. At each center we record the density together with the phases due to all possible pairs of distant endpoints. A second-moment identity with coherent vectors proves that those phases account for all local oscillation. The limit is a positive matrix of operators with nonnegative densities on the plane times a compact character group. Recombining its blocks requires controlling a random trace. A quadratic phase separates this cost from the entropy saved when packets overlap. Finally compactness turns exclusion of a candidate value into a finite search.
+
+\section{Phase-space conventions and an explicit entropy gap}
+\label{s:conventions}
+
+Write \(z=(q,p)\) and \(\sigma(z,z')=pq'-qp'\). Integrals in the plane use \(\dd z=\mathrm{d}q\,\mathrm{d}p/(2\pi)\), also in Fourier transforms. On \(\mathcal H=L^2(\mathbb R)\), put
+\[
+ (D_z u)(x)= e^{ip(x-q/2)}u(x-q),\qquad
+ Ru(x)=u(-x),\qquad R_z=D_{2z}R.
+\]
+Thus \(D_zD_v=e^{i\sigma(z,v)/2}D_{z+v}\), and \(R_z=D_z R D_z^*\).
+For trace-class \(B\) write
+\[
+ f_B(z)=2\tr(BR_z),\qquad \chi_B(t)=\tr(BD_t).
+\]
+For a state \(\rho\), \(f=f_\rho\) is \(2\pi\) times its usual Wigner function. The vacuum has symbol \(2e^{-|z|^2}\). We will use the following normalization throughout.
+\begin{align}
+ \chi_B(t)&=\int e^{i\sigma(t,z)} f_B(z)\dd z,
+ &\tr B^*B&=\int |f_B|^2=\int|\chi_B|^2, \label{e:moyal}\\
+ f_{D_u B D_v^*}(z)
+ &= e^{i\sigma(u-v,z)-i\sigma(u,v)/2}f_B(z-(u+v)/2). \label{e:shift}
+\end{align}
+Here and below Fourier identities are understood in \(L^2\) unless ordinary integrability is specified. Indeed the symbol of \(|a\rangle\langle b|\) is the Fourier transform in \(s\) of \(a(q+s/2)\overline{b(q-s/2)}\) with kernel \(e^{-ips}\). Plancherel and the unit Jacobian give the isometry in \eqref{e:moyal}, onto \(L^2\) by kernel inversion. Equation \eqref{e:shift} follows by multiplying the Weyl operators. Finite sums of rank-one operators give the general formulas by approximation. For a positive trace-class operator with nonnegative symbol, the integral of the symbol equals the trace, by Gaussian regularization at frequency zero and monotone convergence. All symbols of trace-class operators are continuous, by strong continuity of the displacement operators. The inequality \(\|f_B\|_\infty\le 2\|B\|_1\) uses trace norm on the right.
+
+Denote the purity and two functions of a displacement by
+\[
+ P=\tr\rho^2,\quad A(t)=\tr(\rho D_t\rho D_t^*),\quad T(t)=\tr(\rho^2 D_t).
+\]
+We have \(A(0)=P\). The crucial comparison for a positive Wigner function is
+\begin{align}
+ A(t)&=\int f(z-t/2)f(z+t/2)\dd z
+ =\int e^{i\sigma(t,v)}|\chi_\rho(v)|^2\dd v,\label{e:ac}\\
+ T(2t)&=\int e^{2i\sigma(t,z)} f(z-t/2)f(z+t/2)\dd z,
+ &|T(2t)|&\le A(t).\label{e:bridge}
+\end{align}
+In the second line take the trace of \((\rho D_t)(D_t\rho)\) using \eqref{e:shift}. In particular the square in \(T\) is an operator square. For the pointwise square one has instead
+\begin{equation}
+ \int e^{2i\sigma(t,z)} f_B(z)^2\dd z=\tr(BD_tBD_t).
+ \label{e:square}
+\end{equation}
+For a rank-one projection the right side is \(\chi_B(t)^2\).
+
+\subsection{How far can a quantum symbol approach a flat density?}
+
+For \(f\ge0\) let \(h(u)=-u\log u\) and \(H(f)=\int h(f)\), with the value at zero defined by continuity. In these coordinates the probability entropy in ordinary Lebesgue measure is \(H(f)+\log(2\pi)\), so we put \(\gamma=c_*-\log(2\pi)\). Since \(f\le2\), the integral is well defined, possibly \(+\infty\). Jensen gives \(H(f)\ge-\log P\). Near equality with zero would require both a nearly pure state and a nearly constant density on its support. A translation separates these requirements.
+
+\begin{proposition}\label{p:gap}
+Every one-mode Wigner-positive state satisfies
+\[
+ H(f)\ \ge\ \frac1{250}.
+\]
+\end{proposition}
+
+\begin{proof}
+Set \(\phi(x)=x(x-1-\log x)\) with \(\phi(0)=0\). We first prove the numerical inequality
+\begin{equation}
+ \phi(a)+\phi(b)\ \ge\ (a-b)^2/5
+ \qquad(0\le b\le a,\quad a-b\le v=\sqrt{8}/5).
+ \label{e:scalar}
+\end{equation}
+For \(x\le1\), \(\phi(x)\ge x(1-x)^2/(1+x)\) by the tangent estimate for \(-\log x\) in the variable \((1-x)/(1+x)\). For \(x\ge1\), \(\phi(x)\ge(x-1)^2/2\), by two differentiations. If \(b\ge1/2\), the two quadratic coefficients \(1/3,1/2\) suffice when the interval crosses one, and either one-sided estimate suffices otherwise.
+
+Suppose \(b<1/2\). The concavity of \(\phi\) on \([0,1/2]\) gives \(\phi(b)\ge 8/125\) if \(1/40\le b\le1/2\), by checking the endpoints. For \(b\le1/50\) one has \(a\le 0.586\). On this interval \(\phi(a)\ge a^2/5\), since \(\phi(x)/x^2\) decreases up to one and the bound holds at \(0.586\). In the remaining strip \(1/50<b<1/40\) one can take \(a>0.586\), so \(a<0.591\), and each of \(\phi(a),\phi(b)\) exceeds \(1/20\). The numerical logarithm comparisons follow already from
+\(-\log x\ge 2\sum_{j=0}^{23}r^{2j+1}/(2j+1)\) with \(r=(1-x)/(1+x)\).
+
+For density operators \(B,C\) the trace distance satisfies
+\[
+ \|B-C\|_1\le2\sqrt{1-\tr(BC)}.
+\]
+Indeed, for two pure states this is the two-dimensional eigenvalue calculation, and the general bound follows by expanding both spectral decompositions and applying concavity of the square root. Hence
+\[
+ \|f-f(\cdot-t)\|_\infty\le4\sqrt{1-A(t)}.
+\]
+If \(P\ge 49/50\), choose \(t\) with \(A(t)=49/50\), possible by continuity and decay at infinity. The difference is at most \(v\), with squared \(L^2\) norm \(2(P-49/50)\). Integrate \eqref{e:scalar} to obtain
+\[
+ H(f)=1-P+\int\phi(f)
+ \ \ge\ 1-P+\frac{P-49/50}{5}\ \ge\ \frac1{250}.
+\]
+For \(P<49/50\) Jensen suffices.
+\end{proof}
+
+In \(m\) modes the parity multiplier is \(2^m\). The same proof, taking \(1-A(t)=v^2/4^{m+1}\), gives the entropy bound \(m\log(2\pi)+2/(125\cdot4^m)\) in Lebesgue measure.
+
+\section{An explicit sub-vacuum state}
+\label{s:airy}
+
+The example uses one cubic phase. Its Wigner function has alternating signs on parabolic strips. A one-sided random translation in momentum replaces part of an Airy function by a shifted integral of the same Airy function. This allows a global sign check using one tangent line.
+
+\begin{proposition}\label{p:airy}
+There is a Wigner-positive state with \(H(f)<1-\log 2-0.00388\).
+\end{proposition}
+
+\begin{proof}
+Use the constants
+\[
+ L=33/16,\quad b=(2\sqrt L)^{-1},\quad a=b/L=4b^3,\quad
+ d=5b,\qquad \epsilon=\frac{20}{20+L e^{5L}} .
+\]
+Take the vector
+\(
+ \psi(x)=\pi^{-1/4}\exp(-x^2/2+i a x^3/3).
+\)
+With probability \(1-\epsilon\) keep it unchanged. With probability \(\epsilon\) apply the displacement \(D_{(0,d+Y)}\), where \(Y\) is exponential of mean \(a\). Take the average of the resulting rank-one projections.
+
+In this section one-dimensional densities and transforms use ordinary Lebesgue measure. The Wigner function in that measure is \(g(q)F(p-aq^2)\), where \(g(s)=\pi^{-1/2}e^{-s^2}\). Indeed the kernel formula in Section~\ref{s:conventions} gives
+\begin{equation}
+ \varphi(u)=\int e^{ius}F(s)\,\mathrm ds
+ =e^{-u^2/4+i a u^3/12}
+       \left(1-\epsilon+\epsilon\,\frac{e^{idu}}{1-iau}\right).
+ \label{e:airyfourier}
+\end{equation}
+Write \(A(x)=\operatorname{Ai}(x)\), \(M(x)=\int_x^\infty A(v)\,\mathrm dv\). We use the Airy transform of a cubic phase \cite{mf} in its exponentially tilted form. The bilateral transform of \(A\) at \(w\), \(\Re w>0\), is \(e^{w^3/3}\). This follows by integrating \(A''=xA\) twice by parts and using \(\int_{\mathbb R} A=1\) in the limit \(w\downarrow0\) on the real axis. The standard Airy integrals and asymptotics used here are in \cite{dlmf}. Putting \(w=L-ibu\) gives, for \(x=(1/(4a)-s)/b\),
+\begin{equation}
+ F(s)=\frac{1-\epsilon}{b}e^{-L^3/3+Lx}
+             \bigl(A(x)+20M(x+5)\bigr).
+ \label{e:airydensity}
+\end{equation}
+In fact the unchanged term gives \(A(x)\). In the translated term \(e^{-Y/a}\) cancels the extra tilt, leaving the factor \(Le^{5L}\) and the integral \(M(x+5)\).
+
+\emph{The sign on the whole line.}
+For \(v\ge1\) let \(u(v)=A(-v)\). The quantity \(u^2+(u')^2/v\) decreases, with derivative \(-(u')^2/v^2\), and is less than \(0.30\) at one. Thus
+\[
+ \left|\int_v^\infty u(s)\,\mathrm ds\right|
+ \le \sqrt{0.30}\,(v^{-1/2}+2v^{-2})
+ \quad(v\ge 1)
+\]
+by integrating \(-u''(s)/s\) twice by parts. For \(v\ge2\) this gives \(M(-v)>0.33\). We also have \(A(-2)>0\), \(A(-4)<0\). The solution \(A\) is positive on \([0,\infty)\). It has no zero on \([-2,0]\) and only one on \([-4,-2]\), by the endpoint signs and the spacing bound \(\pi/\sqrt{c}\) between zeros in \([-c,0]\). The latter follows by integrating the equation between successive zeros and applying the Dirichlet Poincaré inequality. Consequently \(M(x)\ge M(1)>0.09\) for \(x\le1\). This proves the required sign in \eqref{e:airydensity} for \(x\le-4\), and \(M\) is positive everywhere.
+
+On \([-4,-2]\) where \(A\) is negative the bracket \(B(x)=A(x)+20M(x+5)\) is convex, since \(xA(x)>0\) and \(A'(x+5)<0\). Its tangent at \(x_0=-14/5\) is positive throughout this interval. The finite comparisons are
+\[
+ A(x_0)<-0.29,\qquad B(x_0)>0.0006,\qquad
+ |B'(x_0)|<0.00001.
+\]
+This finishes positivity. All comparisons here can be obtained from the Airy series \(c_0=3^{-2/3}/\Gamma(2/3)\), \(c_1=-3^{-1/3}/\Gamma(1/3)\), \(c_2=0\), \(c_{j+3}=c_j/((j+3)(j+2))\), with \(M(0)=1/3\). After 60 terms in each nonzero progression the remaining absolute tail at the displayed arguments is bounded by twice the first omitted absolute term.
+
+\emph{Certifying the entropy by a finite partition.}
+The shear has Jacobian one. By \eqref{e:airyfourier} the one-dimensional second moment is \(1/2+\delta\), where
+\[
+ \delta=\epsilon(d^2+2ad+2a^2)<0.001184.
+\]
+Thus the entropy deficit from the vacuum is \(D(F\|g)-\delta\), where \(D(F\|g)=\int F\log(F/g)\). The densities have finite entropy by boundedness and finite second moments.
+
+Reduce the line modulo \(12\) and use \(N=480\) equal bins of \([-6,6)\), numbered \(0\le j<N\). Let \(p_j,r_j\) be their probabilities for \(F,g\). The log-sum inequality gives
+\[
+ D(F\|g)\ \ge\ \sum_{j=0}^{N-1}p_j\log(p_j/r_j)>0.005067 .
+\]
+Here are full details for reproducing the last finite comparison. For \(k=1,\ldots,36\) put \(u_k=k\pi/6\), \(s_k=\sin(k\pi/N)/(k\pi/N)\). Use
+\[
+ Np_j=1+2\Re\sum_{k=1}^{36}
+ s_k\varphi(u_k)e^{i\pi k(N-2j-1)/N}+\eta_j,\qquad
+ |\eta_j|\le10^{-39}.
+\]
+For \(Nr_j\) use the same formula with \(e^{-u_k^2/4}\) in place of \(\varphi(u_k)\). These expressions integrate the absolutely convergent Fourier series of the wrapped densities. The omitted absolute sum is at most \(2\sum_{k\ge37}e^{-\pi^2 k^2/144}<10^{-39}\), by geometric comparison. Using the indicated intervals before taking logarithms gives a sum between \(0.00506780\) and \(0.00506782\). The accompanying script evaluates these finite expressions by ball arithmetic at 192 bits. Subtracting the second-moment penalty proves the claim.
+\end{proof}
+
+\section{Halving a large coefficient}
+\label{s:half}
+
+The obstruction to compactness is already present in the uncertainty principle. A set of almost periods of a wave function can contain two long independent vectors whose symplectic product is a large multiple of \(2\pi\). A commutator only measures this product modulo \(2\pi\). We will use positivity of the Wigner function to divide displacements repeatedly by two.
+
+\begin{lemma}\label{l:half}
+Suppose \(f\ge0\) and \(\rho\) has a unit eigenvector \(\psi\) of eigenvalue \(l\ge0.8433\). Then
+\[
+ |T(2t)|\ge 1/2\quad\Longrightarrow\quad |T(t)|>1/2.
+\]
+\end{lemma}
+
+\begin{proof}
+We give details because the numerical threshold matters. The simpler bound obtained by dropping the second spectral block at the outset loses too much. Suppose \(|T(t)|\le 1/2\) and \(|T(2t)|\ge1/2\). In particular \(A(t)\ge1/2\) by \eqref{e:bridge}. Put \(e=1-l\) and \(D=2l-1\). Choose a scalar phase multiplying \(D_t\) so that the resulting unitary \(U\) has nonnegative upper left entry \(x\) in the decomposition
+\[
+ \rho=\begin{pmatrix}l&0\\0&B\end{pmatrix},\quad
+ U=\begin{pmatrix}x&\sqrt{s}\,c^*\\ \sqrt{s}\,b&V\end{pmatrix},
+ \qquad s=1-x^2,\qquad \tr B=e.
+\]
+The case \(s=0\) is excluded by \(|T(t)|\ge l^2x-e^2\). Hence \(b,c\) are unit vectors. If \(e=0\) then \(x^2=A(t)\ge1/2\) and \(|T(t)|=x\), a contradiction. Set
+\[
+ d=e-\tfrac12(\langle b,Bb\rangle+\langle c,Bc\rangle)\ge0 .
+\]
+Unitarity gives \(VV^*=I-sbb^*\), \(V^*V=I-scc^*\). Cauchy--Schwarz for \(BV,VB\) gives
+\[
+ \tr BVBV^*\le\tr B^2-\tfrac{s}{2}
+ \big(\|Bb\|^2+\|Bc\|^2\big)\le e^2-s(e-d)^2.
+\]
+Consequently
+\begin{align}
+ A(t)&\le l^2x^2+2ls(e-d)+ e^2-s(e-d)^2 \notag\\
+ &=\tfrac12+D^2(x^2-\tfrac12)-2sDd-sd^2.\label{e:loss}
+\end{align}
+With \(x_0=1/\sqrt2\) this proves
+\begin{equation}
+ x_0\le x\le\frac{1/2+e^2}{l^2}<0.738,\quad l<0.86,\quad
+ d\le\frac{D(x^2-1/2)}{2s}.
+ \label{e:dx}
+\end{equation}
+The first upper bound uses \(|T(t)|\ge l^2x-e^2\) again.
+
+The off-diagonal directions need to be compared, including their phase. Write \(r=c^*b\). Since \(\|bb^*+cc^*\|=1+|r|\), we have \(|r|\ge1-2d/e\). Also \(V=-x b c^*+V_0\), where \(V_0\) maps \(c^\perp\) isometrically onto \(b^\perp\) and vanishes on \(c\). Thus
+\[
+ |\tr B^2V_0|\le \|B(I-bb^*)\|_2\|(I-cc^*)B\|_2\le ed.
+\]
+Here the second inequality follows from \(B^2\le eB\) and the arithmetic-geometric mean inequality. Likewise \(0\le e^2I-B^2\le2e(eI-B)\) gives
+\(
+ |c^*(e^2I-B^2)b|\le2ed.
+\)
+Using \(\Re\tr\rho^2 U\le1/2\) now yields
+\begin{equation}
+ xe^2\Re r\ge l^2x-\tfrac12-(2x+1)ed.
+ \label{e:phase}
+\end{equation}
+
+The upper left entry of \(U^2\) equals \(x^2+sr\). On using \(|r|^2\ge1-4d/e\), \eqref{e:phase}, and then \eqref{e:dx}, we obtain
+\begin{align}
+ |x^2+sr|^2
+ &\ge x^4+s^2+\frac{2xs}{e^2}(l^2x-\tfrac12)
+       -\frac{(4+2x)sd}{e}\notag\\
+ &\ge \tfrac12+
+ \frac{2xs(l^2x-1/2)-(2+x)De(x^2-1/2)}{e^2}.
+ \label{e:lowerx}
+\end{align}
+In the opposite direction \(l^2|x^2+sr|\le |T(2t)|+e^2\le A(t)+e^2\).
+For completeness, put \(u=x-x_0\), so \(0\le u<0.031\). On \eqref{e:dx} we have \(2xs>0.67\), \(l^2>0.711\), \(De<0.108\), \(e^2<0.025\), \(D^2<0.519\) and \(x+x_0<1.446\). All decimals here are finite rationals. The numerator of the fraction in \eqref{e:lowerx} is bounded below by
+\[
+ 0.67(0.711\cdot0.7071-0.5)
+ +(0.67\cdot0.711-2.738\cdot0.108\cdot1.446)u.
+\]
+This gives \(|x^2+sr|^2>0.573+1.95u\). But \eqref{e:loss} gives
+\[
+ |x^2+sr|^2\le
+ \left(\frac{0.525+0.519\cdot1.446u}{0.711}\right)^2
+ <0.546+1.68u.
+\]
+This contradiction proves the lemma.
+\end{proof}
+
+Every state with \(H(f)\le1-\log 2\) meets the eigenvalue hypothesis. Indeed \(P\ge2/\mathrm e\), \(l=\|\rho\|_{\rm op}\ge P\) and \(P\le l^2+(1-l)^2\). Thus \(l\ge (1+\sqrt{4/\mathrm e-1})/2>0.8433\).
+
+\section{Finding a two-dimensional set of almost periods}
+\label{s:energy}
+
+We show why a fixed amount of frequency space lies above the threshold of Lemma~\ref{l:half}. No smoothness or moment bound will be imposed on the states.
+
+For a real \(g\in L^1\cap L^2\), denote by \(B(g)\) the self-adjoint Hilbert--Schmidt operator with symbol \(g\). In the weak operator sense \(B(g)=2\int g(x)R_x\dd x\), by \eqref{e:moyal} tested against rank-one operators. For real \(g,h\) we have
+\begin{equation}
+ \|B(g)B(h)\|_2\le2\|\,|g|*|\widetilde h|\,\|_2,\qquad
+ \widetilde h(x)=h(-x).
+ \label{e:operatorproduct}
+\end{equation}
+In fact \(R_x R_y=e^{-2i\sigma(x,y)}D_{2(x-y)}\). In the double integral for the product use \(z=2(x-y)\). The Jacobian cancels the factor four. The coefficient at \(D_z\) is bounded by \((|g|*|\widetilde h|)(z/2)\), and Weyl Plancherel gives \eqref{e:operatorproduct}.
+
+We need an effective form of the implication from large additive energy to an approximate group. We include the argument in order to specify how to obtain numerical constants for the algorithm. For the general locally compact theorem see Tao \cite[Theorem 5.4]{tao}. Here a symmetric bounded open neighborhood \(K\) of zero has approximation constant \(L\) if \(K+K\) is covered by \(L\) translates of \(K\). Then \(|kK|\le(k+1)^L |K|\), where \(kK\) is a sum of \(k\) copies and area uses our normalized measure. Indeed, only sums of at most \(k\) translation vectors occur, and their order is immaterial.
+
+\begin{lemma}\label{l:piece}
+Given rational \(0<\delta<1\), one can compute \(c>0,C,L\) with the following property. If \(0\le g\le2\), \(\int g\le1\) and \(\|B(g)\|_{\rm op}\ge\delta\), there is a translate \(S\) of a set \(K\) with approximation constant \(L\), \(|K|\le C\), and \(\int_S g^2\ge c\).
+\end{lemma}
+\begin{proof}
+By \eqref{e:operatorproduct}, \(\|g*\widetilde g\|_2\ge\delta^2/2\). Discarding values below \(\eta=\delta^4/64\) changes this norm by at most \(2\sqrt\eta\). Hence \(E=\{g\ge\eta\}\) has area at most \(1/\eta\) and \(\|1_E*1_{-E}\|_2\ge\delta^2/16\). Approximate \(E\) in symmetric difference by a finite union \(U\) of squares of a common grid, fine enough that
+\[
+ |U|\le M=2/\eta,\qquad \|1_U*1_{-U}\|_2^2\ge\kappa=\delta^4/1024.
+\]
+These bounds follow by Young's inequality. They imply \(|U|\ge\kappa\) since the energy is at most \(|U|^3\) and \(\kappa<1\).
+
+Let \(A\subset\mathbb Z^2\) index the \(N\) squares, each of area \(u\), and write \(r(d)=|A\cap(A+d)|\) using counting measure. The convolution is \(u\) times the linear interpolation in both coordinates of the grid values \(r(d)\). Convexity of the square bounds the continuous energy by \(u^3\sum_d r(d)^2\). Hence \(\sum r^2\ge2\beta N^3\) for \(\beta=\kappa/(2M^3)\). Let \(S_0=\{d:r(d)\ge\beta N\}\). Then \(|S_0|\le N/\beta\) and the bipartite graph on two copies of \(A\) joining pairs with difference in \(S_0\) has at least \(\beta N^2\) edges.
+
+Put \(\tau=\beta^3/1024\). Call an ordered pair on the left bad if it has fewer than \(\tau N\) common neighbors. The neighborhood of a random right vertex has expected size at least \(\beta N\) and contains in expectation at most \(\tau N^2\) bad pairs. With probability at least \(\beta/2\) its size is at least \(\beta N/2\), so one such neighborhood \(T\) has at most \(4\tau N^2/\beta\le |T|^2/64\) bad pairs. Remove vertices with more than \(|T|/4\) bad partners to get \(A'\) of size at least \(\beta N/4\). Each \(x,y\in A'\) has at least \(|T|/2\) choices of \(z\in T\) good with both. Thus there are at least \(\beta\tau^2 N^3/4\) four-edge walks from \(x\) to \(y\). For fixed \(x\) the ordered edge differences determine the walk. Since they also determine \(x-y\),
+\[
+ |A'-A'|\le \frac{4N}{\beta^5\tau^2}\le K_0 |A'|,\qquad
+ K_0=\frac{16}{\beta^6\tau^2}.
+\]
+
+Here is a short verification of the growth bound we use. Choose nonempty \(X\subset A'\) minimizing \(k=|X-A'|/|X|\le K_0\). Then \(|X+F-A'|\le k|X+F|\) for every finite \(F\). Indeed add the translates \(X+a\), \(a\in F\), successively. If \(Y+a\) is the part already covered, the new contribution after subtracting \(A'\) is at most \(|X-A'|-|Y-A'|\le k(|X|-|Y|)\). Iterating gives \(|X-3A'|\le K_0^3|X|\). For each element of \(3A'-3A'\) fix one representation \(a-b\). The pairs \((x-a,x-b)\), \(x\in X\), are distinct over all these choices, so \(|3A'-3A'|\le K_0^6|A'|\). With \(D=A'-A'\), take a maximal disjoint family of translates of \(A'\) by elements of \(2D\). There are at most \(K_0^6\) such translates since their union lies in a translate of \(3A'-3A'\). Maximality covers \(2D\) by as many translates of \(D\).
+
+Let \(h\) be the grid spacing. Take \(K=h(D+(-2,2)^2)\). It has area at most \(16K_0 M\) and approximation constant at most \(9\lceil K_0^6\rceil\), by covering the doubled open square. A translate contains all the \(A'\)-squares, of area at least \(\beta\kappa/4\). Taking the initial symmetric difference smaller than \(\beta\kappa/8\) gives \(\int_S g^2\ge \eta^2\beta\kappa/8\). All constants used are independent of the fineness of the grid.
+\end{proof}
+
+\begin{lemma}\label{l:volume}
+There is a computable rational \(a>0\) such that for every Wigner-positive state with leading eigenvalue \(l\ge0.8433\) and unit leading eigenvector \(\psi\), the set
+\[
+ E=\{t:|\langle\psi,D_t\psi\rangle|>0.97\}
+\]
+has area at least \(a\).
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{l:piece} with \(\delta=10^{-3}\) to the symbol and then to the remainder after removing its restriction to the translate found. Continue while the operator norm is at least \(\delta\). Since \(\int f^2\le1\), we get at most \(N=\lceil1/c\rceil\) disjoint pieces inside translates \(S_j=x_j+K_j\), and a remainder whose operator has norm below \(\delta\).
+
+Join \(i,j\) if \(\|1_{S_i}*1_{-S_j}\|_2\ge\epsilon=10^{-10}/N^2\). In that case some translate of \(K_j\) meets \(K_i\) in area at least \(\epsilon^2/(2C^2)\), since the convolution has \(L^1\) norm at most \(C^2\). For the common part \(U\subset K_i\) take a maximal disjoint family of translates \(a+U\), \(a\in K_i\). All lie in \(K_i+K_i\), of area at most \(LC\). Maximality covers \(K_i\) by translates of \(U-U\subset K_j+K_j\). Hence \(K_i\) is covered by at most \(M=\lceil2L^2C^3/\epsilon^2\rceil\) translates of \(K_j\). By following paths, the union \(S\) of translates in a connected component is contained in at most \(NM^N\) translates of one approximate group. Thus
+\begin{equation}
+ |kS|\le C(k+1)^m,\quad m=L+NM^N,\qquad k\ge1 .
+ \label{e:poly}
+\end{equation}
+
+Let \(B_i\) denote the operator of the sum of the pieces in component \(i\). By \eqref{e:operatorproduct},
+\(\sum_{i\ne j}\|B_i B_j\|_{\rm op}\le8N^2\epsilon=\eta\).
+Consequently \(\|\sum B_i\|_{\rm op}^2\le\max_i\|B_i\|_{\rm op}^2+2\eta\).
+Indeed the row operator with entries \(B_i\) times its adjoint is \(\sum B_i^2\), while the reverse product differs from \(\operatorname{diag}(B_i^2)\) by at most \(\eta\) in norm. Squaring \(\sum B_i\) costs at most another \(\eta\).
+
+Choose a component \(B_*\) of largest operator norm and let \(C_*\) be the sum of the other components. Since the pieces are disjoint,
+\[
+ \|B_*\|_{\rm op}^2\ge(l-\delta)^2-2\eta,\qquad
+ \|C_*\|_{\rm op}^2\le P-(l-\delta)^2+2\eta<0.17^2.
+\]
+Here \(P\le l^2+(1-l)^2\). Write \(\rho=B_*+C_*+F\), where \(\|F\|_{\rm op}<\delta\). Applying \(C_*\) to the eigenvalue equation at \(\psi\) gives
+\[
+ (l-0.17)\|C_*\psi\|\le \eta+0.17\delta.
+\]
+Hence \(\langle\psi,B_*\psi\rangle\ge l-2\delta\). Put \(W=f_{|\psi\rangle\langle\psi|}\). Cauchy--Schwarz on the support of the selected pieces gives
+\[
+ \int_S W^2\ge(l-2\delta)^2/P>0.96.
+\]
+Although \(W\) may take either sign, \(w=W^2\) is a probability density with \(\int w^2\le4\). Its \(k\)-fold convolution has mass at least \(0.96^k\) on \(kS\). Plancherel and \eqref{e:poly} yield
+\[
+ \int|\widehat w|^{2k}\ge \frac{0.96^{2k}}{C(k+1)^m}.
+\]
+By \eqref{e:square}, \(|\widehat w(2t)|=|\langle\psi,D_t\psi\rangle|^2\). The contribution outside the dilation \(\{2t:t\in E\}\) is bounded by \(4(0.97^2)^{2k-2}\), and that inside by \(4|E|\). Take the first \(k\) for which the former bound is less than half the displayed lower bound. One eighth of that lower bound serves as \(a\).
+\end{proof}
+
+\section{A uniform normalization and a concentrated profile}
+\label{s:normalize}
+
+\begin{lemma}\label{l:bounded}
+If the hypotheses of Lemma~\ref{l:volume} hold, a linear symplectic change of variables puts the entire set
+\(K=\{u:|T(u)|\ge1/2\}\)
+inside a fixed disk, while \(K\) still has area bounded away from zero.
+\end{lemma}
+\begin{proof}
+With \(E\) as in Lemma~\ref{l:volume}, write \(m(u)=|\langle\psi,D_u\psi\rangle|\). We have
+\[
+ |T(u)-l^2\langle\psi,D_u\psi\rangle|\le(1-l)^2.
+\]
+It follows that \(E\subset K\), and \(m(u)\ge1/2\) on \(K\). For any unitaries \(U,V\), subtracting the product of their two expectations in \(\psi\) from the expectation of \(UV\) leaves an error at most
+\(\sqrt{1-|\langle U\rangle|^2}\sqrt{1-|\langle V\rangle|^2}\)
+by Cauchy--Schwarz. Apply this in both orders and use the Weyl relation to obtain, for \(t\in E,u\in K\),
+\[
+ \left|\sin\frac{\sigma(t,u)}2\right|
+ \le\frac{\sqrt{1-m(t)^2}\sqrt{1-m(u)^2}}{m(t)m(u)}
+ <\frac12.
+\]
+Lemma~\ref{l:half} allows replacement of \(u\) by \(2^{-j}u\) for every \(j\ge0\). Thus \(|\sigma(t,u)|<2\pi/3\), since otherwise one halving scale would put the absolute argument of the sine in \([\pi/3,2\pi/3)\).
+
+There exist \(t_1,t_2\in E\) with \(|\sigma(t_1,t_2)|\) bounded below uniformly. Indeed, choose \(t_1\) of length at least half the supremum of lengths in \(E\), finite by decay of the matrix coefficient. If all determinants with \(t_1\) had modulus at most \(a\), the set would lie in a rectangle of ordinary area at most \(8a\). Lemma~\ref{l:volume} gives the claim. An area-preserving linear map takes this basis to perpendicular vectors of equal length. Both symplectic coordinates of every \(u\in K\) are now bounded. Such maps in dimension two are implemented by unitaries, as follows directly for dilations, the Fourier transform and multiplication by quadratic phases, which generate the group.
+\end{proof}
+
+\begin{proposition}\label{p:tightfrequency}
+There is a computable rational \(s\in(0,1)\) such that every state with \(f\ge0\) and \(H(f)\le1-\log2\) can be symplectically normalized to satisfy
+\begin{equation}
+ \int (G_s*f)^2\ge 2/5,\qquad
+ G_s(z)=\frac2s e^{-|z|^2/s}.
+ \label{e:tight}
+\end{equation}
+More generally the right side can be replaced by any fixed rational below \(1/2\) by decreasing \(s\).
+\end{proposition}
+\begin{proof}
+Let \(K\subset B\) be the normalized set of Lemma~\ref{l:bounded}, with \(B\) a fixed square. For an effective choice take \(|\sigma(t_1,t_2)|\ge a/2\) in that proof, since a rectangle of ordinary area \(4a\) has normalized area less than \(a\). Thus a square with half-side \(10/a\) suffices, decreasing \(a\) to at most one.
+
+For \(t\in K\), \eqref{e:bridge} and Lemma~\ref{l:half} give \(A(2^{-j}t)\ge1/2\) for every \(j\ge1\). Average the Fourier formula \eqref{e:ac} over \(K\) and over \(1\le j\le M\), using
+\[
+ L_M(t,v)=M^{-1}\sum_{j=1}^M e^{i2^{-j}\sigma(t,v)}.
+\]
+For fixed \(M\), the squared \(L^2(B)\) norm of \(L_M(\cdot,v)\) tends to \(|B|/M\) as \(|v|\to\infty\). Indeed the off-diagonal terms are Fourier integrals over the square at frequencies of length at least \(2^{-M}|v|\). For half-side \(b\), each such integral in absolute value is bounded by \(4b\,2^M/|v|\), by integrating first in a coordinate with frequency at least \(2^{-M}|v|/\sqrt2\).
+
+Choose \(M\) so large that \(\sqrt{2|B|/(Ma)}<1/40\), then choose \(R\) so large that \(4b\,2^M/R\le |B|/M\). Cauchy--Schwarz on \(K\) bounds the average of \(L_M\) there by \(1/40\) in modulus for \(|v|>R\). Inside use one. As \(\int|\chi_\rho|^2\le1\), we obtain
+\[
+ \int_{|v|\le R}|\chi_\rho(v)|^2\dd v\ge\tfrac12-\tfrac1{40}.
+\]
+Now choose \(s\) so that \(e^{-sR^2/2}>0.9\) and apply Plancherel using \(\widehat G_s(v)=e^{-s|v|^2/4}\). The two losses can be made arbitrarily small.
+\end{proof}
+
+\section{Upper certificates without an energy bound}
+\label{s:upper}
+
+Merely taking trace-norm limits would give a lower semicontinuity statement for entropy. For the upper approximation we need control in the other direction. The issue is that smoothing can redistribute the mass of small, sharp peaks over much larger areas, even for a bounded probability density. The reciprocal scales in the next estimate prevent this loss for quantum symbols.
+
+\begin{theorem}\label{t:max}
+There is an absolute constant \(C\) such that, for every state, every \(R\ge1\) and every disk \(D\) of radius \(R\),
+\[
+ \int_D \sup_{|u|\le1/R}|f_\rho(z+u)|^2\dd z\le C .
+\]
+Here \(f_\rho\) may have either sign.
+\end{theorem}
+
+\begin{proof}
+By translation take \(D\) centered at zero. Let \(v\) be the vacuum vector, \(v_z=D_zv\), and set \(G(z)=2e^{-|z|^2}\),
+\(K(a,b)=\langle v_a,\rho v_b\rangle\), \(Q(a)=K(a,a)\).
+We have \(|K(a,b)|^2\le Q(a)Q(b)\) and \(\int Q=1\), since the coherent vectors resolve the identity by Plancherel. Applying \eqref{e:shift} to a coherent rank-one operator gives
+\begin{equation}
+ |\widehat{f_\rho G(\cdot-c)}(2t)|=|K(c+t,c-t)|.
+ \label{e:stft}
+\end{equation}
+For general, possibly non-self-adjoint \(B\), one has
+\begin{equation}
+ \int|\langle v_{c+t},Bv_{c-t}\rangle|^2\dd t
+  =\tfrac14\int |f_B(z)|^2G(z-c)^2\dd z .
+ \label{e:stft2}
+\end{equation}
+The factor \(1/4\) is from frequency dilation in the plane.
+
+Partition the \(t\)-plane in \eqref{e:stft} into squares of side \(R\) centered at \(Rk\), \(k\in\mathbb Z^2\), and let \(F_{c,k}\) be the corresponding pieces of \(f_\rho G(\cdot-c)\). For each piece
+\[
+ \left\|\sup_{|u|\le1/R}|F_{c,k}(\cdot+u)|\right\|_2
+ \le C_0\|F_{c,k}\|_2.
+\]
+Indeed remove the modulation moving its frequency square to zero. Reproduce the result by convolution with \(R^2\eta(R\cdot)\), where \(\eta\) is Schwartz with Fourier transform one on the fixed rescaled square. The supremum of the absolute kernel over those shifts has uniformly bounded \(L^1\) norm, so Young's inequality applies.
+
+For \(|c|\le R+1\) and \(t\) in square \(k\), the points \(c+t,c-t\) lie in disks of radius \(3R\) centered at \(Rk,-Rk\), respectively. Let \(m_k\) be the \(Q\)-mass of the former disk. By Plancherel, \eqref{e:stft}, and the change of variables \((c,t)\mapsto(c+t,c-t)\),
+\[
+ \int_{|c|\le R+1}\|F_{c,k}\|_2^2\dd c\le m_k m_{-k}.
+\]
+Minkowski's inequality in \((z,c)\) bounds the norm of the local supremum of the sum by \(C_0\sum_k\sqrt{m_k m_{-k}}\), uniformly bounded by the overlap multiplicity of these disks times \(C_0\). One can first sum finitely many squares and then pass to the limit for a countable dense set of shifts, using \(L^2\) convergence and finally continuity of the symbol. For \(|z|\le R, |c-z|\le1\) all the factors \(G(z+u-c)\) in the supremum are bounded below by \(2e^{-4}\). Integrate over these \(c\) to conclude.
+\end{proof}
+
+\subsection{Removing high oscillator levels}
+
+Let \(N=(-\partial_x^2+x^2-1)/2\) be the number operator. Define
+\[
+ A_t=e^{-tN}\rho e^{-tN},\quad a=\tanh t,\quad
+ G_a(z)=\frac2a e^{-|z|^2/a}.
+\]
+The symbol \(f_t=f_{A_t}\) is given by
+\begin{equation}
+ f_t(z)=\frac{e^t}{\cosh t}\int e^{-a|u|^2}
+ G_a(z-u/\cosh t) f(u)\dd u.
+ \label{e:mehler}
+\end{equation}
+One can verify the formula first on finite Hermite matrices. The rank-one kernel formula following \eqref{e:shift} gives
+\(\partial_t f_t=\tfrac14\Delta f_t+(1-|z|^2)f_t\)
+by integration by parts. The kernel on the right of \eqref{e:mehler} satisfies this equation by differentiation and has initial value the identity. Uniqueness follows by the \(L^2\) energy estimate for the difference. Finite Hermite matrices approximate any trace-class input in trace norm, hence uniformly in symbol. This proves the formula for all such inputs. The kernel is symmetric in \(z,u\), as expanding the square shows. In particular it preserves nonnegativity and \(f_t(z)\le4e^{-a|z|^2}\).
+
+\begin{proposition}\label{p:approx}
+For \(f\ge0\) of finite entropy, \(H(f_{A_t/\tr A_t})\to H(f)\) as \(t\downarrow0\).
+\end{proposition}
+
+\begin{proof}
+Put \(R=a^{-1/2}\) and partition the input plane into squares of side \(1/(2R)\) and normalized area \(v_R\). For each square \(U\) write \(m_U=\int_U f\), \(a_U=m_U/v_R\) and \(M_U=\sup_U f\). For any collection of squares with union \(E\) and total mass \(m>0\), Jensen gives
+\begin{equation}
+ \sum_{U\subset E} m_U\log(1/a_U)
+ \le 2\int_E h(f)+m\log\!\left(\frac{\sum_{U\subset E}v_R M_U^2}{m}\right).
+ \label{e:quant}
+\end{equation}
+Indeed \(h(f)\ge-f\log M_U\) on each square, and one averages \(\log(M_U^2/a_U)\) with weights \(m_U/m\). We omit zero masses. By Theorem~\ref{t:max}, the sum of \(v_R M_U^2\) for squares meeting a disk of radius \(LR\) is at most \(C_1(1+L)^2\), by a covering with radius-\(R\) disks. This is the step that controls fine structure far from the origin.
+
+Here are details of uniform tail control for \eqref{e:mehler}. Replace \(h\) temporarily by \(h_4(u)=u\log(4/u)\), nonnegative on \([0,4]\) and subadditive there. The output \(F_U\) from a single square has mass \(b_U\) and is a mixture of translates of \(G_a\) with centers within \(1/R\) of one point. Its normalized second moment about that point is at most \(2/R^2\). Comparing with a Gaussian of that width by nonnegativity of relative entropy gives
+\[
+ \int h_4(F_U)\le b_U\log(C_2 v_R/b_U).
+\]
+
+Group the input squares by \(kR\le\inf_{u\in U}|u|<(k+1)R\), \(k\ge0\). Since \(b_U\le2e^{-k^2}m_U\), increasing \(C_2\) if necessary and using \(m_U\le2v_R\), the last bound is at most
+\[
+ 2e^{-k^2}m_U\big(\log(C_2/a_U)+k^2\big).
+\]
+Keep only squares disjoint from a fixed disk of radius \(L_0\), and write \(E_k,m_k\) for their union and mass in group \(k\). Equations \eqref{e:quant} and subadditivity bound the contribution of this whole input tail by
+\[
+ 2\sum_{k\ge0} e^{-k^2}
+ \left(2\int_{E_k}h_4(f)
+  +m_k\log\frac{C_3(k+2)^2}{m_k}+k^2 m_k\right).
+\]
+This tends to zero uniformly in \(R\) as \(L_0\to\infty\), since \(h_4(f)\) is integrable and each \(m_k\le\int_{|u|>L_0}f\).
+The remaining input is supported inside the disk of radius \(L_0+1\). Outside the disk of radius \(2L_0+4\) its output is bounded by \(4R^2 e^{-R^2|z|^2/4}\), giving uniformly small entropy tails there by \(h_4(s)\le C_4\sqrt s\). On compact sets \(f_t\to f\) uniformly by trace-norm convergence. Thus \(\int h_4(f_t)\to\int h_4(f)\). Finally \(\tr A_t\to1\), which gives the normalized assertion.
+\end{proof}
+
+\subsection{A countable family with checkable positivity}
+
+Take the Hermite basis and consider positive finite matrices of the form \(LL^*\) with complex rational entries in \(L\). To such a matrix add a positive rational multiple of a thermal state with symbol
+\(
+ 2\alpha e^{-\alpha|z|^2},\ 0<\alpha<1
+\)
+for rational \(\alpha\), and normalize by the trace. This Gaussian is a state, for example by mixing coherent states with Gaussian centers. The resulting symbols have the form
+\begin{equation}
+ F(z)=P_0(z)e^{-|z|^2}+c e^{-\alpha|z|^2},\qquad c>0,
+ \label{e:uppers}
+\end{equation}
+where \(P_0\) is a polynomial with computable coefficients from the Hermite kernel formula. A strict positive lower bound on \(e^{\alpha |z|^2}F(z)\) is semidecidable. Outside an effectively determined disk the polynomial term after multiplication is smaller in absolute value than \(c/2\). On the disk use uniform interval subdivision. The entropy of each certified candidate is computable by the same compact quadrature with an effective Gaussian tail estimate.
+
+These upper certificates are dense in value at the infimum. Indeed fix \(t>0\) and compress \(A_t\) to levels \(0,\ldots,n\), with projection \(P_n\). One can write
+\[
+ A_t-P_n A_tP_n=e^{-tN/2}E_n e^{-tN/2},\qquad
+ \|E_n\|_1\le 2e^{-t(n+1)/2},
+\]
+by truncating \(A_{t/2}\) on each side. By symmetry in \eqref{e:mehler}, the error symbol is bounded by \(8e^{-t(n+1)/2} e^{-\tanh(t/2)|z|^2}\). Choose rational \(\alpha\) strictly between zero and \(\tanh(t/2)\). A positive rational thermal weight tending to zero suffices to dominate twice the error for each \(n\). Approximate the finite positive matrix through its square root by rational matrices as accurately as needed in the weighted uniform symbol norm \(\sup e^{\alpha|z|^2}|F(z)|\), possible in each finite dimension. This preserves a strict margin. The normalized symbols converge to \(f_{A_t/\tr A_t}\) with a common Gaussian majorant, so their entropies converge by dominated convergence. Proposition~\ref{p:approx} proves the assertion.
+
+\section{A compact system of lower tests}
+\label{s:tests}
+
+For a proposed upper limit \(q\le1-\log 2\) on \(H(f)\), we give a countable system of closed conditions in a compact space. Every state with \(H(f)\le q\) produces a point of the system after normalization. Conversely, even points at infinity will imply that the infimum is at most \(q\). The extra data at infinity have a concrete purpose. Two widely separated packets can leave rapid oscillations near their midpoint. Their weak limits at that midpoint alone would give the wrong entropy.
+
+\subsection{Centers, matrices and local observations}
+
+For an actual state, let \(Q=G*f\), \(G=G_1\). For each \(m\ge1\) we can cover \(\{Q>\epsilon_m\}\), \(\epsilon_m=2^{-m}\), by \(N_m=\lceil 1000\,\epsilon_m^{-3}\rceil\) open unit disks. Indeed \(Q\) is \(2\)-Lipschitz by the coherent vector overlap, or by differentiating \(G\). Take a maximal family of points of the indicated set at mutual distances at least one. On disks of radius \(\epsilon_m/4\) about the points, \(Q\) exceeds \(\epsilon_m/2\), and their masses sum to at most one. Duplicate centers or add the origin to pad the list.
+
+Let \(D\) be the free rational vector space on the labels of all these lists. It is countable, and each element is a finite rational linear combination of labels. We specify variables in the system and give the interpretation for a genuine state.
+
+\begin{enumerate}
+\item For each \(i\in D\), \(X_i\) belongs to the one-point compactification of the plane. Require \(X_0=0\) and \(X_{i+j}=X_i+X_j\) whenever both summands are finite, as well as \(X_{u i}=uX_i\) for rational \(u\) and finite \(X_i\). For a state these are the actual linear combinations of the centers.
+\item For \(j,k\in D\) take matrices \(B_{jk}\) in the Hermite basis with entries in the closed unit disk. Require positivity on all finite block compressions to finitely many basis vectors, and \(\tr B_{jj}\le1\). In particular these are trace-class blocks with \(\|B_{jk}\|_1\le\sqrt{p_jp_k}\), \(p_j=\tr B_{jj}\), by factoring the two-by-two positive matrix through its square root. For a state use
+\[
+ B_{jk}=D_{X_j}^*\rho D_{X_k}.
+\]
+Write \(f_i=f_{B_{ii}}\), \(Q_i(z)=\langle v_z,B_{ii}v_z\rangle\),
+\(K_{jk}(z,w)=\langle v_z,B_{jk}v_w\rangle\).
+\item Take \(P\in[0,1]\), interpreted as the purity. For each \(i\) take a local measure \(\nu_i\) in variables \((z,\theta,u)\) with \(z\) in the plane, \(\theta\) a character of the discrete group \(D\) and \(0\le u\le2\). The \(z\)-marginal is \(\dd z\). For compact coordinates store instead the probability \(G(z)\nu_i\) on the compactified plane times the character group times \([0,2]\), with prescribed marginal \(G(z)\dd z\). For a state put
+\[
+ u=f(z+X_i),\qquad
+ \theta(d)=\exp(i\sigma(X_d,z+X_i/2)).
+\]
+\end{enumerate}
+
+For every \(i,d\in D\) and continuous compactly supported test function \(a\) impose
+\begin{align}
+ \left|\int a(z)\theta(d)\,\mathrm d\nu_i\right|
+ &\le|\widehat a(X_d)|,\label{e:equid}\\
+ \int a(z)u\,\overline{\theta(d)}\,\mathrm d\nu_i
+ &=\int a(z)f_{B_{i+d/2,i-d/2}}(z)\dd z.\label{e:moment}
+\end{align}
+Set \(\widehat a(\infty)=0\). A countable dense family suffices, as specified below. The phase in the second equality follows from \eqref{e:shift} and
+\(\sigma(X_{i+d/2},X_{i-d/2})=\sigma(X_d,X_i)\). In particular the mean of \(u\) at \(z\) is \(f_i(z)\ge0\), so \(\int f_i=p_i\).
+
+\subsection{Window tests}
+
+A window consists of a nonempty finite \(I\subset D\) and rational \(R>0\). Apply its tests only when \(|X_{i-j}|>2R\) for all distinct \(i,j\in I\), writing \(|\infty|=\infty\). The actual window is the union of the disjoint disks of radius \(R\) at \(X_i\). The tests make sense even for infinite coordinates. Write
+\[
+ \langle a\rangle_U=\sum_{i\in I}\int_{|z|\le R} a(u)\,\mathrm d\nu_i,
+ \quad b_U=\langle u\rangle_U,\qquad w_U=\langle u^2\rangle_U.
+\]
+Require \(b_U\le1,\ w_U\le P\) and, for each rational \(\alpha>0\),
+\begin{equation}
+ q\ge\langle h\rangle_U+
+ (1+\log\alpha)(1-b_U)-\alpha(P-w_U).
+ \label{e:enttest}
+\end{equation}
+Here \(h(u)=-u\log u\) with \(h(0)=0\). This follows by integrating \(-\log u\ge1+\log\alpha-\alpha u\) against the mass outside the window.
+
+Call \(U\) a cover at level \(m\) when \(R>1\) and for every label \(j\) in list \(m\) some \(i\in I\) has \(|X_{j-i}|<R-1\). For a genuine state \(Q\le\epsilon_m\) off this window. Impose the following three tests for each cover.
+
+First, with \(s\) from Proposition~\ref{p:tightfrequency}, require
+\begin{equation}
+ \sum_{i\in I}\int_{|z|\le R}(G_s*f_i)^2(z)\dd z
+ \ge 2/5-\epsilon_m/s.
+ \label{e:smooth}
+\end{equation}
+For a state this follows from \eqref{e:tight}, since \(G_s\le G/s\) and the smoothed density has unit mass.
+
+Second, let \(V\) use a subset \(I'\subset I\) and a smaller positive rational radius \(R'\le R\). Set \(Q_V=\sum_{i\in I'}\int_{|z|\le R'} Q_i(z)\dd z\), \(|V|=|I'|(R')^2/2\). Require
+\begin{equation}
+ P\le
+ \sum_{j,k\in I}\int_{|z|,|w|\le R}|K_{jk}(z,w)|^2\dd z\dd w
+ +(1-Q_V)^2+8|V|\sqrt{\epsilon_m}.
+ \label{e:purtest}
+\end{equation}
+For a state \(P=\iint |K(x,y)|^2\dd x\dd y\), by the coherent resolution of the identity. The absolute value of the cross symbol in \eqref{e:shift}, integrated against the nonnegative \(f\), gives
+\[
+ |K(x,y)|\le Q((x+y)/2).
+\]
+Combine it with \(|K(x,y)|\le\sqrt{Q(x)Q(y)}\). In \(V\times U^c\) the square is bounded by \(\sqrt{\epsilon_m}Q((x+y)/2)\), giving the last error after counting the transposed region too. Where both arguments lie outside \(V\) use \(Q(x)Q(y)\). Pairs in \(U\times U\) give the first term, since displacement phases disappear in the modulus.
+
+Third, for every \(i\in D\), including labels outside the window, require
+\begin{equation}
+ \frac14\int u^2G(z)^2\,\mathrm d\nu_i
+ \le\epsilon_m+
+ \sum_{k\in I}\int_{|a|\le R}|K_{k,2i-k}(a,-a)|^2\dd a .
+ \label{e:localtest}
+\end{equation}
+For a state the left side equals
+\(\int|K(X_i+t,X_i-t)|^2\dd t\)
+by \eqref{e:stft2}. Restrict the first endpoint to \(U\). What is lost is at most \(\epsilon_m\int Q(X_i-t)\dd t=\epsilon_m\). If the first endpoint is \(X_k+a\), the other is \(X_{2i-k}-a\), as required.
+
+\section{Reading a point of the compact system}
+\label{s:reading}
+
+Let all the tests hold. The labels with finite positions form a rational subspace \(D_0\subset D\). Choose a rational complement \(\Gamma\), so any two distinct elements of \(\Gamma\) are separated by an infinite difference. Given any level \(m\) and any fixed finite window of \(\Gamma\)-labels, there is a cover at level \(m\) using just \(\Gamma\)-labels and containing that window. Indeed add the \(\Gamma\)-representative of each anchor of list \(m\) and make the radius large enough to include the finitely many finite offsets with room to spare. In particular one can take nested covers exhausting \(\Gamma\) with radii tending to infinity.
+
+Restricted to \(\Gamma\), the block matrix \(B=(B_{jk})\) is positive trace class on \(\ell^2(\Gamma;\mathcal H)\). In fact \(\sum_i p_i=b\le1\) by the mass tests, and every finite compression has norm bounded by this trace sum. Let \(r=1-b\). By \eqref{e:smooth}, Young's inequality and \eqref{e:moyal},
+\begin{equation}
+ \tfrac25\le\sum_{i\in\Gamma}\int(G_s*f_i)^2
+ \le\sum_i\tr B_{ii}^2\le\sum_i p_i^2 .
+ \label{e:big}
+\end{equation}
+In particular \(\max p_i\ge2/5\) and \(r\le3/5\). To bound \(P\), keep \(V\) fixed and use \eqref{e:purtest} on successively larger covers. The double integrals sum to at most \(\sum_{j,k}\|B_{jk}\|_2^2=\|B\|_2^2\) by the coherent resolution of the identity. Now let \(V\) exhaust the labels and the plane. Since \(\int Q_i=p_i\), we get
+\begin{equation}
+ P\le \|B\|_2^2+r^2.
+ \label{e:pbound}
+\end{equation}
+
+\subsection{The phases determine the localized density}
+
+Write \(\theta\) henceforth for the restriction of the character to \(\Gamma\). In each \(\nu_i\) with \(i\in\Gamma\), the marginal in \(z,\theta\) is \(\dd z\) times Haar probability on the dual of \(\Gamma\), by \eqref{e:equid} for \(d\ne0\) in \(\Gamma\). Use \(\mathbb E_\theta\) for this probability average. Let
+\begin{equation}
+ g_i(z,\theta)=\sum_{d\in\Gamma}
+ f_{B_{i+d/2,i-d/2}}(z)\,\theta(d).
+ \label{e:hybrid}
+\end{equation}
+The series converges absolutely and uniformly, since \(\sum_d\sqrt{p_{i+d/2}p_{i-d/2}}\le b\).
+Equation \eqref{e:moment} identifies it with the conditional mean of \(u\) given \(z,\theta\), by uniqueness of Fourier coefficients. Thus \(0\le g_i\le2b\), and \(\mathbb E_\theta g_i=f_i\). The modulus of every coefficient of a nonnegative Fourier series is bounded by its mean. Consequently
+\begin{equation}
+ \|B_{jk}\|_2^2\le
+ \min\{p_jp_k,p_{(j+k)/2}^2\}.
+ \label{e:mid}
+\end{equation}
+
+The conditional mean alone would overestimate entropy. We now prove that the conditional variance is zero. By \eqref{e:localtest} on covers with \(m\to\infty\), \eqref{e:stft2} for the blocks and Parseval on the character group,
+\begin{align*}
+ \tfrac14\int u^2G(z)^2\,\mathrm d\nu_i
+ &\le\sum_{k\in\Gamma}\int |K_{k,2i-k}(a,-a)|^2\dd a\\
+ &=\tfrac14\int G(z)^2\sum_{k\in\Gamma}|f_{B_{k,2i-k}}(z)|^2\dd z\\
+ &=\tfrac14\int G(z)^2\mathbb E_\theta g_i(z,\theta)^2\dd z .
+\end{align*}
+The opposite inequality holds by conditional Jensen. Since \(G\) is strictly positive, \(u=g_i(z,\theta)\) almost surely. In particular, with the component entropy denoted by \(\mathcal E\),
+\[
+ \mathcal E(B)=\sum_i\int\mathbb E_\theta h(g_i),\qquad
+ \sum_i\int\mathbb E_\theta g_i^2=\|B\|_2^2 .
+\]
+Negative parts of the entropy integrals are controlled by \((\log 2)f_i\) after averaging. Apply \eqref{e:enttest} along the nested covers and use \eqref{e:pbound} to get
+\[
+ q\ \ge\ \mathcal E(B)+(1+\log\alpha)r-\alpha r^2.
+\]
+Taking the supremum over positive rational \(\alpha\) gives
+\begin{equation}
+ q\ \ge\ \mathcal E(B)+r\log(1/r).
+ \label{e:entropyaccount}
+\end{equation}
+The last term is taken to be zero at \(r=0\).
+
+\section{Returning the blocks to the plane}
+\label{s:fold}
+
+In this section \(B\) is a positive block matrix as in Section~\ref{s:reading}, normalized to trace one, with all functions \eqref{e:hybrid} nonnegative. Write
+\(\mathcal E(B)=\sum_i\int\mathbb E h(g_i)\).
+The following construction allows us to bring distant packets together without losing Wigner positivity. Simply translating the diagonal blocks would discard the correlations between them.
+
+Fix an injective additive map \(a:\Gamma\to\mathbb R\), possible by choosing a countable rationally independent family in \(\mathbb R\). Write \(a_i=a(i)\). In addition to the independent Haar character \(\theta\) on \(\Gamma\), let \(\xi\) be a Haar character on the discrete countable additive group generated by the products \(a_i a_j\). For \(y\in\mathbb R^2\) sum the blocks after applying, on the \(j\)-th component, the operator
+\[
+ L_j=\theta(j)\xi(a_j^2)D_{a_jy}.
+\]
+Thus \(C=\sum_{j,k}L_jB_{jk}L_k^*\). The sum defines a positive trace-class operator almost surely. Indeed, factor \(B_{jk}=V_jV_k^*\) using the rows of \(B^{1/2}\). The series \(\sum_j L_jV_j\) converges in mean square in Hilbert--Schmidt norm by character orthogonality and \(\sum_j p_j=1\). Its product with its adjoint is \(C\), with convergence of finite sums in mean trace norm. Put \(t=\tr C\), so \(\mathbb E t=1\).
+
+At \(z\) define a character
+\[
+ \theta_{i,z}(d)=\theta(d)\xi(2a_i a_d)\exp(i a_d\sigma(y,z)).
+\]
+Then the symbol of \(C\) is
+\begin{equation}
+ G(z)=\sum_i b_i(z),\qquad b_i(z)=g_i(z-a_i y,\theta_{i,z})\ge0.
+ \label{e:compression}
+\end{equation}
+Indeed this is \eqref{e:shift} on collecting terms with \(j+k=2i\). To justify the identity for countably many terms, the right side converges in mean \(L^1\) by positivity and unit expected mass. Pair both sides with continuous compactly supported tests in \(z\) and any character in \((\theta,\xi)\). A nonzero difference \(d=j-k\), together with the value of \(2a_i a_d\), determines the pair uniquely. The constant term converges by summability of \(p_i\). This proves equality by uniqueness of Fourier coefficients. In particular \(0\le G\le 2t\), \(\int G=t\).
+
+Two identities explain the role of the quadratic phase. With \(J=\int (G^2-\sum_i b_i^2)\), they read
+\begin{align}
+ \mathbb E(t-1)^2
+   &=\sum_{j\ne k}\left|\tr\big(B_{jk}D_{(a_j-a_k)y}\big)\right|^2,\label{e:variance}\\
+ \mathbb E J
+   &=\sum_{j\ne k}\int f_j(z-a_jy)f_k(z-a_ky)\dd z.\label{e:overlap}
+\end{align}
+The first is Parseval, with convergence in \(L^2\) since the summands are bounded by \(p_jp_k\). For the second, \(\theta_{i,z}\) and \(\theta_{j,z}\) are independent Haar characters for \(i\ne j\), since a product character that survives averaging over \(\theta\) must have opposite frequencies, and averaging over \(\xi\) then forces both to vanish.
+
+Recall that \(\gamma\) is the infimum of \(H\) on the one-mode Wigner-positive states. The entropy saved by summing the components is
+\[
+ S=\int\left(G\log G-\sum_i b_i\log b_i\right)\ge0 .
+\]
+For \(t>0\), \(H(G)\ge\gamma t-t\log t\), with the same bound by continuity at \(t=0\). Averaging gives
+\begin{equation}
+ \mathcal E(B)\ge\gamma+\mathbb E\{S-D(t)\},\qquad
+ D(t)=t\log t-t+1.
+ \label{e:save}
+\end{equation}
+One may assume \(\mathcal E(B)<\infty\). The negative part of \(h(G)\) integrates to at most \(t\log_+(2t)\) and the second moment of \(t\) is finite. The formula follows by monotone convergence for the conditional entropy of the component index, or directly from the pointwise equality defining \(S\).
+
+As \(|y|\to\infty\), every term in \eqref{e:variance} tends to zero. Dominated convergence and \(D(t)\le(t-1)^2\) give
+\begin{equation}
+ \mathcal E(B)\ge\gamma .
+ \label{e:nonstrict}
+\end{equation}
+Applying this to \(B/b\) in \eqref{e:entropyaccount} gives the lower bound
+\[
+ b\gamma-b\log b-r\log r.
+\]
+Since \(r\le3/5\) by \eqref{e:big} and \(\gamma\le1-\log2<\log(5/3)\), this proves \(q\ge\gamma\). At \(q=\gamma\) we must have \(r=0\) and \(\mathcal E(B)=\gamma\).
+
+In particular, take a minimizing sequence, normalized as above, with entropies at most the vacuum value. The compactness justified in the next section gives, after passage to a subsequence, a system at \(q=\gamma\). It accounts for the entire trace. The constant \(2/5\) in \eqref{e:big} can here be raised to \(1/2\) by imposing the smooth tests for a sequence of right sides increasing to \(1/2\). In fact the same normalization works for all the smoothing scales in Proposition~\ref{p:tightfrequency}.
+
+\subsection{The balance of overlap and normalization}
+
+The elementary scalar inequality that we need is
+\begin{equation}
+ S-D(t)\ \ge\ \tfrac14 J-(t-1)^2,
+ \label{e:balance}
+\end{equation}
+strict whenever \(J>0\). For \(t>0\), use \(-\log u\ge1-u\) at \(u=b_i/G\) and \(G\le2t\) to get \(S\ge J/(2t)\). For \(0<t\le2\) combine this with \(D(t)\le(t-1)^2\). Equality when \(J>0\) is excluded by strictness of \(-\log u>1-u\) on \(0<u<1\). For \(t>2\) use \(J\le2t^2\) to bound the difference of the two sides below by \(t^2/2-t\log t>0\). The case \(t=0\) follows directly.
+
+In particular, if \(\mathcal E(B)=\gamma\), then \(\mathbb E J\le4\mathbb E(t-1)^2\) for every \(y\), strictly whenever \(\mathbb E J>0\). By Fubini and Plancherel,
+\begin{align}
+ \int\mathbb E J\,\dd y&=\sum_{j\ne k}\frac{p_jp_k}{|a_j-a_k|^2},\label{e:intj}\\
+ \int\mathbb E(t-1)^2\dd y&=\sum_{j\ne k}\frac{\|B_{jk}\|_2^2}{|a_j-a_k|^2}.\label{e:intv}
+\end{align}
+But with \(i=(j+k)/2\), \eqref{e:mid} implies
+\[
+ \|B_{jk}\|_2^2\le p_i\sqrt{p_jp_k}
+ \le \tfrac12 p_i(p_j+p_k).
+\]
+Use \(|a_j-a_k|=2|a_j-a_i|=2|a_i-a_k|\) and reindex the two resulting sums. The right side of \eqref{e:intv} is at most one quarter of that of \eqref{e:intj}. If the latter is finite and two masses are positive, \eqref{e:intj} is strictly positive and the strict inequality holds on a set of positive area, a contradiction. Thus there is a single nonzero diagonal block in the summable case. This includes every finite configuration, and also configurations on a cyclic subgroup with its integer coordinates. In the single-block case \(g_i=f_i\) at the only occupied label, so its operator is a state attaining \(\gamma\).
+
+\subsection{How much mass must stay together?}
+
+We prove a stronger estimate for the dominant profile. Suppose that \(\mathcal E(B)=\gamma\), \(\tr B=1\) and \(\sum p_i^2\ge1/2\). Move the largest label to zero, and put \(p=p_0\ge1/2\), \(e=1-p\). We claim
+\begin{equation}
+ p>7/8 .
+ \label{e:seven}
+\end{equation}
+There is nothing to prove if \(e=0\). Consider the total squared coherence from the largest label,
+\[
+ C=\sum_{i\ne0}\|B_{2i,0}\|_2^2.
+\]
+In fact
+\begin{equation}
+ C\le(25/64)e^2 < (2/5)e^2 .
+ \label{e:coh}
+\end{equation}
+To see the role of the midpoint, fix \(i\ne0\). Keep the frequencies in the cyclic subgroup generated by \(2i\) in \(g_i\), by averaging on its annihilator. This gives a nonnegative function of a circle variable with coefficients \(c_n=f_{B_{i+ni,i-ni}}\) and \(c_0=f_i\). The first three rows and columns of its Toeplitz matrix are positive semidefinite. Equivalently, rotate \(c_1\) to the positive real axis and apply Cauchy--Schwarz to the cosine in the measure given by the function. Then
+\[
+ |c_1|^2\le\tfrac12 f_i(f_i+|c_2|),\qquad
+ \|c_1\|_2^2\le\tfrac12 p_i^2+\tfrac12 p_i\sqrt{p_{-i}p_{3i}}
+ \le\tfrac14 p_i(p_i+e).
+\]
+The last step uses the three distinct nonzero labels \(-i,i,3i\). Also \(2|c_1|\le f_i+2\sum_{n\ge2}|c_n|\), by evaluating where the first harmonic is smallest. All labels \(i\pm ni\), \(n\ge2\), are distinct and avoid \(0,i\), giving
+\[
+ 2\|c_1\|_2\le p_i+2\sum_{n\ge2}\sqrt{p_{i+ni}p_{i-ni}}\le e .
+\]
+If every tail mass is at most \(5e/8\), their squared sum is at most \(17e^2/32\), by concentrating mass up to this cap in two entries. The first estimate gives \(C\le49e^2/128\). Otherwise use the second estimate on the largest tail mass and \(\|c_1\|_2^2\le p_i^2\) on the others to obtain \(C\le e^2/4+(3e/8)^2\), proving \eqref{e:coh}.
+
+Now \(\|B\|_2^2\le p^2+e^2+2C\le p^2+9e^2/5\), by compressing to the complement of label zero. Jensen gives \(\|B\|_2^2\ge\exp(-\gamma)\). On \(1/2\le p\le4/5\) the quadratic upper bound is at most \(0.712\), less than \(2/\mathrm e\). Hence \(p>4/5\).
+
+Let \(s=\sum_{j\ne0}\|B_{j,-j}\|_2^2\). The squared integral of \(g_0\) is at most \(p^2+s\), while the sum for all other labels is at most \(9e^2/5-s\). Jensen on these two parts separately yields
+\[
+ \gamma\ge -p\log\frac{p^2+s}{p}-e\log\frac{9e^2/5-s}{e}
+ \ge -p\log p-e\log(9e/5).
+\]
+Indeed the middle expression is increasing in \(s\) since \(p>9e/5\). The last expression decreases with \(p\) on this range. At \(p=7/8\) it exceeds \(0.30329\), while Proposition~\ref{p:airy} gives \(\gamma<0.30298\). This proves \eqref{e:seven}.
+
+In terms of the original sequence, choose displacements at this label after the linear normalization. The matrix entries of the resulting states converge to those of \(B_{00}\) in the recentered coordinates. More explicitly, if the selected label before reindexing was \(j\), use the actual vectors \(X_j\) of the sequence, so the converging block is \(B_{jj}\). Uniform trace bounds turn entrywise convergence into convergence against all compact operators. If \(p=1\) this is trace-norm convergence. Indeed a finite-rank projection carrying mass at least \(1-\eta\) of the limit misses at most \(2\eta\) eventually, and the off-diagonal blocks have trace norm at most \(\sqrt{2\eta}\) each by positivity. On the projection use finite-dimensional convergence.
+
+
+For clarity, the coordinates used here see every nonvanishing frame of the normalized sequence up to bounded displacement and passage to a further subsequence. Indeed, if in some moving frame a nonzero positive operator occurs as a limit against compact operators, its coherent diagonal is positive somewhere by the resolution of the identity. After a fixed displacement the sequence thus exceeds some \(\epsilon_m\) at the origin of that frame. One of the finitely many anchors of level \(m\) stays within one along a further subsequence. Its representative in \(\Gamma\) differs by a bounded vector, which can also be taken to converge. This identifies the two limits up to displacement. Conversely the distinct \(\Gamma\)-labels have divergent relative displacements. This proves Theorem~\ref{t:profiles}, using compactness as detailed next.
+
+\section{Finite certificates and the algorithm}
+\label{s:algorithm}
+
+We detail the effective compactness argument. In particular, it is essential that a limit of the matrices in coordinate topology can lose trace. A test requiring continuity of the full trace of an infinite matrix in this topology would invalidate the lower search.
+
+\subsection{Enumeration of failed tests}
+
+Use the following conventions, all independent of the state.
+
+\begin{enumerate}
+\item Identify the compactified plane with the sphere by stereographic projection, and use the closed unit disk for each matrix entry. A countable product of bounded metric factors is metrized by the sum of their metrics truncated at one and weighted by \(2^{-j}\), starting at \(j=1\). Characters are points of the product of circles indexed by \(D\), subject to the closed multiplication identities. One can use the ambient product and impose these identities almost surely by requiring the integral of each squared error to be zero.
+\item Use the space of probability measures on the corresponding compact product for each stored measure \(G\nu_i\), with the metric of optimal transport for bounded distance. This space is effectively compact. Indeed a finite \(\epsilon\)-net in the underlying product is obtained by truncating the coordinates and taking finite nets in the remaining ones. Moving mass to that net and then rounding the finitely many masses gives finite \(2\epsilon\)-nets of rational atomic measures with sufficiently fine rounding. Distances for finite atomic measures can be computed by a finite transportation problem. Integration of a continuous test with computable uniform modulus and bound is computable, for instance by uniform Lipschitz approximation. The prescribed marginal is checked on a countable dense collection of such tests, with target values computed by Gaussian tail bounds.
+\item The position relations are closed conditions. A violation with finite inputs is witnessed in a bounded open chart for the inputs, using the sphere distance for the output. The separation and cover conditions in Section~\ref{s:tests} are strict and hence open. Test failure is enumerated only in the open region where the test applies. We need no decision whether a coordinate equals infinity.
+\item Matrix positivity is tested on finite vectors with rational real and imaginary parts, with the Hermitian identities imposed separately. The trace upper bounds use finite diagonal sums. For \eqref{e:equid}--\eqref{e:moment} take tensor products of piecewise linear tents with rational knots and their rational complex linear combinations. They are uniformly dense on compact supports, allowing enlarged compact supports. Their Fourier transforms extend computably to infinity by the one-dimensional integration by parts bound. To compute \(\int a f_{B_{jk}}\), use the orthonormal symbol basis of the Hermite matrix units from \eqref{e:moyal}. The squared norm of the unused coefficient tail of \(a\) is its squared \(L^2\) norm minus the finite sum already taken. These quantities are computable by integration of polynomials times Gaussians on intervals, or for the norm by integration of the squared tents. Increase the truncation until this tail is smaller than the requested squared error. Since \(\|B_{jk}\|_2\le1\), the resulting error bound is uniform.
+\item The same procedure applies to \((G_s*f_i)(z)\) on compact \(z\)-sets by working on a finite mesh with the \(L^2\) translation modulus of \(G_s\). Coherent matrix entries in the window tests are likewise computable uniformly on compact sets. The squared Hermite coefficients of \(v_z\) are \(e^{-|z|^2/2}(|z|^2/2)^n/n!\), by expanding the displaced vacuum in the Hermite basis. Their tails on a compact disk have effective bounds, and the phases follow from the defining integral. Thus all bounded-domain matrix integrals have effective approximations by finite tests.
+\item For integration against the stored measures, compactly supported tests in \(\nu_i\) are divided by \(G\) on their support. In \eqref{e:localtest} the remaining factor is \(G\) and extends by zero at infinity. A sharp disk cutoff in a window test can be replaced by continuous inner and outer ramps. The discrepancy is bounded by the known marginal area of the intervening annulus times the integrand bound, since \(u\in[0,2]\). The function \(h\) on that interval has a computable modulus, including at zero, for instance by bounding \(-u\log u\) by \(2\sqrt u\) near zero.
+\end{enumerate}
+
+For precision about the use of the ambient space, all uniform approximation bounds in items 4--6 need hold only on tuples satisfying the elementary matrix and marginal constraints. Enumerate failure wherever a continuous finite approximation violates a test by more than its certified error, using a strict inequality. These open sets exclude no valid tuple. Tuples violating the elementary constraints are covered separately. Every invalid tuple is therefore covered. In the ambient product every such open set is a union of an enumerable family of rational balls, using the computable moduli on finite coordinates, or bounded subcharts for open guards.
+
+There is a terminating test for an open cover once finitely many of the enumerated balls cover the product. More precisely, run over finite prefixes and increasing net precisions. Accept if each net point belongs to a ball of the prefix with a margin greater than the net radius. Strict inequalities can be checked by dovetailing the numerical approximations. Compactness gives a finite subcover and a positive margin whenever the entire enumeration covers the space. This procedure semidecides emptiness, with a finite certificate consisting of the balls, their tests and error bounds, and the net checks.
+
+\subsection{Producing a specified interval}
+
+For each rational \(q<1-\log2\) run the lower search just described. If \(q<\gamma\), the contradiction in Section~\ref{s:fold} makes the system empty, so the search succeeds. If \(q>\gamma\), an actual state of smaller entropy supplies a point and prevents false certification. At equality one can also take a compact limit of the data of a minimizing sequence with the entropy parameter tending to \(\gamma\). In particular the lower search never supplies a value exceeding the infimum.
+
+For the upper search enumerate the finite matrices and thermal weights of Section~\ref{s:upper}. Run the positivity checks and upper quadratures concurrently, retaining rational upper bounds. Every rational strictly above \(\gamma\) is eventually beaten. The vacuum itself is available as an initial upper bound.
+
+Run both enumerations by dovetailing, taking running maxima of the lower bounds and running minima of the upper bounds. For definiteness, at stage \(m\) start the tests of encoding length \(m\) and perform one further step of each started search. An input \(n\) needs only the following stopping rule. Stop when the two bounds differ by less than \(2^{-n-1}\), then add rational lower and upper approximations of \(\log(2\pi)\) differing by less than \(2^{-n-1}\). The resulting rational interval encloses the optimal entropy in Lebesgue measure and has length below \(2^{-n}\). For example the fixed interval in the introduction can be used without a search whenever it meets the requested precision. The growth bounds in Section~\ref{s:energy} make the general termination proof very expensive. No resource bound for high-precision evaluation is asserted.
+
+\section*{Acknowledgment}
+Zirun Nie called for work on a question of independent interest and for the decisive proof steps to be checked before release. Astra, the GPT-6-family assistant in OpenAI Codex, selected the Wigner entropy problem, developed the arguments and the explicit state, checked the literature, wrote the verification code and drafted this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{dp}
+N. Costa Dias and J. N. Prata, \href{https://doi.org/10.1007/s00023-023-01298-x}{On a recent conjecture by Z. Van Herstraeten and N. J. Cerf for the quantum Wigner entropy}, \emph{Ann. Henri Poincaré} 24 (2023), 2341--2362.
+\bibitem{he}
+Z. He, \href{https://arxiv.org/abs/2609.13312}{Wigner entropy below vacuum: physical counterexamples and stability limits}, arXiv:2609.13312 (2026).
+\bibitem{lq}
+A.-X. Liu and C.-F. Qiao, \href{https://arxiv.org/abs/2609.23277}{Radial coarse graining restores vacuum majorization in Wigner phase space}, arXiv:2609.23277 (2026).
+\bibitem{mf}
+D. W. Moore and R. Filip, \href{https://doi.org/10.1038/s41534-025-01006-z}{Nonlinear phase gates as Airy transforms of the Wigner function}, \emph{npj Quantum Inf.} 11 (2025), 159.
+\bibitem{dlmf}
+F. W. J. Olver et al.\ (eds.), \href{https://dlmf.nist.gov/9}{NIST Digital Library of Mathematical Functions}, Ch.~9, Airy and related functions, especially \S\S9.2, 9.7 and 9.10.
+\bibitem{tao}
+T. Tao, \href{https://arxiv.org/abs/math/0601431}{Product set estimates for non-commutative groups}, \emph{Combinatorica} 28 (2008), 547--594.
+\bibitem{vc}
+Z. Van Herstraeten and N. J. Cerf, \href{https://doi.org/10.1103/PhysRevA.104.042211}{Quantum Wigner entropy}, \emph{Phys. Rev. A} 104 (2021), 042211.
+\bibitem{vcc}
+Z. Van Herstraeten, N. J. Cerf and U. Chabaud, \href{https://arxiv.org/abs/2609.24670}{Wigner-positive quantum states can have lower entropy than the vacuum}, arXiv:2609.24670 (2026).
+\bibitem{wagner}
+R. Wagner et al., \href{https://arxiv.org/abs/2612.13799}{Accelerating research through human-AI collaboration: A case study in quantum foundations}, arXiv:2612.13799 (2026).
+\end{thebibliography}
+\end{document}
