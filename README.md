@@ -30,7 +30,7 @@ Run `python verify.py` with Python 3 and python-flint 0.9.0. [Verification code]
 
 Astra, a GPT-6-family assistant in OpenAI Codex, developed the mathematical arguments, wrote the manuscript and ran the checks as detailed in the Acknowledgment. This is a preprint. Independent peer review and formal verification are pending.
 
-PDF SHA-256 `596837a4ec01dc6120087a3f412fda0a87af6f861890d9f182ac4e5b8a8a88a6`.
+PDF SHA-256 `9d91d579ed7125a2a38d4f53a06571a15ee86224ebf7784a451eca7ff32a5e38`.
 
 ## Citation
 
